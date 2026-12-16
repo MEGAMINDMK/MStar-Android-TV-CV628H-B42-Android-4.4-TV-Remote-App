@@ -11,6 +11,10 @@
       <td>7.1.4 (declared as <code>^7.1.4</code> in <code>package.json</code>)</td>
     </tr>
     <tr>
+      <td><strong>Node.js</strong></td>
+      <td>8.x – 10.x (officially recommended range)</td>
+    </tr>
+    <tr>
       <td><strong>Java (JDK)</strong></td>
       <td>8 (JDK 1.8+)</td>
     </tr>
