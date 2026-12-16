@@ -1,0 +1,17 @@
+{
+  "name": "cordova-plugin-tv-adb",
+  "version": "2.0.0",
+  "description": "Control an Android TV over ADB TCP (port 5555): keys, volume, navigation, text, URLs, with AUTH key support",
+  "license": "MIT",
+  "cordova": {
+    "id": "cordova-plugin-tv-adb",
+    "platforms": ["android"]
+  },
+  "keywords": ["ecosystem:cordova", "cordova-android", "adb", "tv", "remote"],
+  "author": "local",
+  "engines": {
+    "cordovaDependencies": {
+      "2.0.0": { "cordova-android": ">=10.0.0" }
+    }
+  }
+}

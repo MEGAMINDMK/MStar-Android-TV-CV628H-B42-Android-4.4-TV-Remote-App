@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="io.cordova.exnessbot" version="1.0.5" xmlns="https://www.w3.org/ns/widgets" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:cdv="https://cordova.apache.org/ns/1.0">
+    <name>TV Remote</name>
+    <description>Android TV Remote</description>
+    <author email="muhommadraahim1@gmail.com" href="https://web-net.netlify.app">M Raahim Khattak</author>
+    <preference name="stay-in-webview" value="true" />
+    <preference name="scheme" value="http" />
+    <preference name="hostname" value="localhost" />
+    <preference name="orientation" value="portrait" />
+    <preference name="target-device" value="universal" />
+    <preference name="DisallowOverscroll" value="true" />
+    <preference name="android-minSdkVersion" value="23" />
+    <preference name="android-compileSdkVersion" value="36" />
+    <preference name="android-targetSdkVersion" value="36" />
+    <preference name="AndroidXEnabled" value="true" />
+    <preference name="AndroidInsecureFileModeEnabled" value="true" />
+    <preference name="AndroidWindowSplashScreenBackground" value="#111111" />
+    <content src="index.html" />
+	 <icon src="www/icon.png" />
+    <allow-navigation href="*" />
+    <access origin="*" />
+    <platform name="android">
+        <icon src="res/icon.png" />
+        <config-file parent="/*" target="AndroidManifest.xml">
+            <uses-permission android:name="android.permission.INTERNET" />
+            <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+        </config-file>
+        <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application">
+            <application android:usesCleartextTraffic="true" />
+        </edit-config>
+        <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application/activity">
+            <activity android:exported="true" />
+        </edit-config>
+        <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application/activity">
+            <activity android:launchMode="singleTask" />
+        </edit-config>
+    </platform>
+</widget>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        id="cordova-plugin-tv-adb" version="2.0.0">
+    <name>TvAdb</name>
+
+    <js-module src="www/tvadb.js" name="TvAdb">
+        <clobbers target="TvAdb" />
+    </js-module>
+
+    <platform name="android">
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="TvAdb">
+                <param name="android-package" value="com.local.tvadb.TvAdbPlugin" />
+                <param name="onload" value="true" />
+            </feature>
+        </config-file>
+
+        <config-file target="AndroidManifest.xml" parent="/*">
+            <uses-permission android:name="android.permission.INTERNET" />
+            <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+        </config-file>
+
+        <source-file src="src/android/TvAdbPlugin.java" target-dir="src/com/local/tvadb" />
+        <source-file src="src/android/AdbCrypto.java" target-dir="src/com/local/tvadb" />
+    </platform>
+</plugin>

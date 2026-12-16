@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>TV Remote</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Top Connection Bar -->
+  <header class="topbar">
+    <div class="conn-fields">
+      <div class="field">
+        <label for="ip">TV IP</label>
+        <input id="ip" type="text" inputmode="decimal" placeholder="192.168.100.14" autocomplete="off" spellcheck="false" />
+      </div>
+     <div class="field field-token" style="display:none;">
+        <label for="token">Token</label>
+        <input id="token" type="password" placeholder="4119961e" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+    <div class="conn-actions">
+      <button id="save" type="button" class="btn-save">Save</button>
+      <button id="test" type="button" class="btn-test">Connect</button>
+    </div>
+  </header>
+
+  <!-- Live Status Pill -->
+  <div class="status-bar" aria-live="polite">
+    <span id="status" class="status-text"></span>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs" role="tablist">
+    <button class="tab on" type="button" role="tab" aria-selected="true" data-pane="remote">
+      <span class="tab-icon">◉</span>
+      <span>Remote</span>
+    </button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-pane="type">
+      <span class="tab-icon">⌨</span>
+      <span>Keyboard</span>
+    </button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-pane="link">
+      <span class="tab-icon">🔗</span>
+      <span>Link</span>
+    </button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-pane="files">
+      <span class="tab-icon">📁</span>
+      <span>Files</span>
+    </button>
+  </nav>
+
+  <!-- Main Remote & Feature Panes -->
+  <main class="viewport">
+
+    <!-- REMOTE PANE -->
+    <section class="pane on" id="remote" role="tabpanel">
+      <div class="remote-shell">
+
+        <!-- Power, Sleep, Mute -->
+        <div class="btn-grid cols-3">
+          <button type="button" class="rc-btn pwr" data-key="26" title="Power">
+            <span class="sym">⏻</span>
+            <span class="lbl">POWER</span>
+          </button>
+          <button type="button" class="rc-btn sleep" data-key="223" title="Sleep">
+            <span class="sym">☾</span>
+            <span class="lbl">SLEEP</span>
+          </button>
+          <button type="button" class="rc-btn mute" data-key="164" title="Mute">
+            <span class="sym">🔇</span>
+            <span class="lbl">MUTE</span>
+          </button>
+        </div>
+
+        <!-- Directional Pad + Volume Rocker -->
+        <div class="mid-cluster">
+          <div class="dpad-wrap">
+            <div class="dpad">
+              <div class="empty"></div>
+              <button type="button" class="rc-btn dpad-btn" data-key="19" aria-label="Up">▲</button>
+              <div class="empty"></div>
+
+              <button type="button" class="rc-btn dpad-btn" data-key="21" aria-label="Left">◀</button>
+              <button type="button" class="rc-btn ok-btn" data-key="23" aria-label="OK">OK</button>
+              <button type="button" class="rc-btn dpad-btn" data-key="22" aria-label="Right">▶</button>
+
+              <div class="empty"></div>
+              <button type="button" class="rc-btn dpad-btn" data-key="20" aria-label="Down">▼</button>
+              <div class="empty"></div>
+            </div>
+          </div>
+
+          <div class="vol-rocker">
+            <button type="button" class="rc-btn vol-up" data-key="24" aria-label="Volume Up">
+              <span class="sym">+</span>
+              <span class="lbl">VOL</span>
+            </button>
+            <div class="vol-divider"></div>
+            <button type="button" class="rc-btn vol-dn" data-key="25" aria-label="Volume Down">
+              <span class="sym">−</span>
+              <span class="lbl">VOL</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- System Navigation: Back, Home, Menu -->
+        <div class="btn-grid cols-3">
+          <button type="button" class="rc-btn nav" data-key="4">
+            <span class="sym">↩</span>
+            <span class="lbl">BACK</span>
+          </button>
+          <button type="button" class="rc-btn home" data-key="3">
+            <span class="sym">⌂</span>
+            <span class="lbl">HOME</span>
+          </button>
+          <button type="button" class="rc-btn nav" data-key="82">
+            <span class="sym">☰</span>
+            <span class="lbl">MENU</span>
+          </button>
+        </div>
+
+        <!-- Media Transport -->
+        <div class="btn-grid cols-2">
+          <button type="button" class="rc-btn media" data-key="85">
+            <span class="sym">⏯</span>
+            <span class="lbl">PLAY / PAUSE</span>
+          </button>
+          <button type="button" class="rc-btn media" data-key="86">
+            <span class="sym">⏹</span>
+            <span class="lbl">STOP</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- KEYBOARD PANE -->
+    <section class="pane" id="type" role="tabpanel">
+      <div class="card">
+        <p class="hint">Select a text input on your TV first. Anything typed below streams live to the TV.</p>
+        <div class="input-group">
+          <label class="field-label" for="kb">Live Text Stream</label>
+          <textarea id="kb" rows="4" placeholder="Type here to send to TV..." autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+        </div>
+        <div class="btn-grid cols-3">
+          <button type="button" class="rc-btn nav compact" id="kbBack">⌫ Delete</button>
+          <button type="button" class="rc-btn ok-btn compact" id="kbEnter">Enter ⏎</button>
+          <button type="button" class="rc-btn compact" id="kbClear">Clear Box</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">TV Input Method (IME)</div>
+        <p class="hint">Enable the TVServer keyboard once for fast typing (hides the TV's on-screen keyboard while active), then restore when finished.</p>
+        <div class="btn-grid cols-2">
+          <button type="button" class="rc-btn vol compact" id="kbEnable">Enable TV Keyboard</button>
+          <button type="button" class="rc-btn nav compact" id="kbReset">Restore Normal</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LINK PANE -->
+    <section class="pane" id="link" role="tabpanel">
+      <div class="card">
+        <p class="hint">Send a URL to open in the TV browser or matching app (such as YouTube).</p>
+        <div class="input-group">
+          <label class="field-label" for="url">Destination URL</label>
+          <input id="url" type="url" inputmode="url" placeholder="https://youtube.com/..." autocapitalize="off" autocorrect="off" spellcheck="false" />
+        </div>
+        <div class="btn-grid cols-2">
+          <button type="button" class="rc-btn compact" id="paste">📋 Paste Link</button>
+          <button type="button" class="rc-btn ok-btn compact" id="openUrl">▶ Open on TV</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILES PANE -->
+    <section class="pane" id="files" role="tabpanel">
+      <div class="card">
+        <p class="hint">Transfer videos, APKs, photos, or documents from your phone to the TV.</p>
+
+        <label class="file-drop" for="pick">
+          <span class="file-drop-icon">⬆</span>
+          <span class="file-drop-title">Choose files to send</span>
+          <span class="file-drop-sub">Tap to browse storage</span>
+          <input id="pick" type="file" multiple />
+        </label>
+
+        <label class="toggle-row" for="openAfter">
+          <input type="checkbox" id="openAfter" />
+          <span>Open the last sent file on the TV after transfer</span>
+        </label>
+      </div>
+
+      <div id="list" class="transfer-list"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="cordova.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
