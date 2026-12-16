@@ -11,6 +11,10 @@
       <td>15.1.0 (declared as <code>^15.1.0</code> in <code>package.json</code>)</td>
     </tr>
     <tr>
+      <td><strong>Node.js</strong></td>
+      <td>&ge; 20.17.0 (or &ge; 22.9.0)</td>
+    </tr>
+    <tr>
       <td><strong>Java (JDK)</strong></td>
       <td>17</td>
     </tr>
