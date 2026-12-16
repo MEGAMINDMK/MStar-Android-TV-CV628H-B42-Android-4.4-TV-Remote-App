@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        id="cordova-plugin-tv-httpd" version="1.0.0">
+    <name>TVHttpd</name>
+    <platform name="android">
+
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="TVHttpd">
+                <param name="android-package" value="com.local.tvserver.TVHttpd" />
+                <param name="onload" value="true" />
+            </feature>
+        </config-file>
+
+        <config-file target="AndroidManifest.xml" parent="/*">
+            <uses-permission android:name="android.permission.INTERNET" />
+            <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+            <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+        </config-file>
+
+        <config-file target="AndroidManifest.xml" parent="/manifest/application">
+            <service android:name="com.local.tvserver.TVHttpService"
+                     android:exported="false" />
+            <service android:name="com.local.tvserver.TVIme"
+                     android:label="TV Remote Keyboard"
+                     android:permission="android.permission.BIND_INPUT_METHOD"
+                     android:exported="true">
+                <intent-filter>
+                    <action android:name="android.view.InputMethod" />
+                </intent-filter>
+                <meta-data android:name="android.view.im" android:resource="@xml/method" />
+            </service>
+            <receiver android:name="com.local.tvserver.BootReceiver"
+                      android:enabled="true"
+                      android:exported="true">
+                <intent-filter>
+                    <action android:name="android.intent.action.BOOT_COMPLETED" />
+                    <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                </intent-filter>
+            </receiver>
+        </config-file>
+
+        <source-file src="src/android/TVHttpd.java" target-dir="src/com/local/tvserver" />
+        <source-file src="src/android/TVHttpService.java" target-dir="src/com/local/tvserver" />
+        <source-file src="src/android/BootReceiver.java" target-dir="src/com/local/tvserver" />
+        <source-file src="src/android/TVIme.java" target-dir="src/com/local/tvserver" />
+        <resource-file src="res/xml/method.xml" target="res/xml/method.xml" />
+    </platform>
+</plugin>

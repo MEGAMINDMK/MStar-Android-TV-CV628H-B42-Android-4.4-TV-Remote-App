@@ -1,0 +1,12 @@
+{
+  "name": "cordova-plugin-tv-httpd",
+  "version": "1.0.0",
+  "description": "Background HTTP server for TV remote: keys, open links, receive files, remote keyboard",
+  "license": "MIT",
+  "cordova": {
+    "id": "cordova-plugin-tv-httpd",
+    "platforms": ["android"]
+  },
+  "keywords": ["ecosystem:cordova", "cordova-android", "tv", "http", "remote"],
+  "author": "local"
+}

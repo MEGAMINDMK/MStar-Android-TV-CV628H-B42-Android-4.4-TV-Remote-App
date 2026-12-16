@@ -1,0 +1,52 @@
+:root { --gap: 10px; }
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; background: #111; color: #eee;
+  font-family: system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent; overflow: hidden;
+}
+.wrap { display: flex; flex-direction: column; height: 100%; padding: var(--gap); gap: var(--gap); }
+.settings { display: flex; gap: 6px; }
+.settings input, #url, #kb {
+  flex: 1; min-width: 0; padding: 9px 10px; border-radius: 8px;
+  border: 1px solid #333; background: #1c1c1c; color: #eee; font-size: 14px; user-select: text;
+}
+.settings input#token { flex: 0.6; }
+#kb { width: 100%; flex: none; font-family: inherit; resize: none; }
+.settings button { flex: none; font-size: 13px; padding: 8px 12px; border-radius: 8px; background: #2a5cff; box-shadow: none; }
+#status { min-height: 16px; font-size: 12px; color: #7fdc7f; }
+
+.tabs { display: flex; gap: 6px; }
+.tab { flex: 1; font-size: 13px; padding: 9px 0; border-radius: 10px; background: #222; box-shadow: none; }
+.tab.on { background: #2a5cff; }
+
+.pane { display: none; flex: 1; flex-direction: column; gap: var(--gap); min-height: 0; overflow-y: auto; }
+.pane.on { display: flex; }
+.hint { color: #888; font-size: 12px; margin: 0; }
+.chk { font-size: 13px; color: #bbb; }
+
+.row { display: flex; gap: var(--gap); flex: 1; }
+.row.short { flex: 0.5; min-height: 52px; }
+
+button {
+  flex: 1; border: 0; border-radius: 16px; font-size: 17px; font-weight: 700;
+  color: #fff; background: #2a2a2a; box-shadow: 0 4px 0 #000;
+  transition: transform .05s, background .1s; padding: 0 6px;
+}
+button:active { transform: translateY(3px); box-shadow: 0 1px 0 #000; background: #3d3d3d; }
+.vol  { background: #1f4d2b; }
+.nav  { background: #1f3d5c; }
+.ok   { background: #5c3d1f; }
+.home { background: #4d1f3d; }
+.pwr  { background: #6b1f1f; }
+
+.dpad { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr 1fr; gap: var(--gap); flex: 2; }
+.dpad button { font-size: 24px; }
+.dpad .empty { visibility: hidden; }
+
+#pick { color: #bbb; font-size: 14px; }
+.item { background: #1c1c1c; border-radius: 10px; padding: 8px 10px; margin-top: 8px; font-size: 13px; }
+.item .bar { height: 6px; background: #333; border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.item .bar i { display: block; height: 100%; width: 0; background: #2a5cff; }
+.item.done .bar i { background: #3fb950; }
+.item.fail .bar i { background: #f85149; }

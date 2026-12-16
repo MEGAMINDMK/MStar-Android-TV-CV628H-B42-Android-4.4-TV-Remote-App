@@ -1,0 +1,19 @@
+{
+  "name": "tv-server",
+  "displayName": "TVServer",
+  "version": "1.0.0",
+  "description": "CV628H-B42 Wi-Fi Remote Server",
+  "main": "index.js",
+  "cordova": {
+    "platforms": [
+      "android"
+    ],
+    "plugins": {
+      "cordova-plugin-tv-httpd": {}
+    }
+  },
+  "dependencies": {
+    "cordova-android": "^7.1.4",
+    "cordova-plugin-tv-httpd": "file:cordova-plugin-tv-httpd"
+  }
+}

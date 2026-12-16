@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.local.tvserver" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <name>TVServer</name>
+    <description>Lightweight Wi-Fi HTTP keyevent server for MStar Android TV CV628H-B42 Android 4.4</description>
+    <content src="index.html" />
+    <access origin="*" />
+    <platform name="android">
+	 <icon src="res/icon.png" />
+        <preference name="android-minSdkVersion" value="17" />
+        <preference name="android-targetSdkVersion" value="17" />
+    </platform>
+</widget>
